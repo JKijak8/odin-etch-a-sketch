@@ -1,17 +1,50 @@
-let container = document.getElementById("container");
+generateGrid(16);
 
-for (let i = 0; i < 16; i++) {
-  let line = document.createElement("div");
-  line.classList.add("line");
+let gridButton = document.getElementById("grid-button");
+gridButton.addEventListener("click", (e) => {
+  let squareNumber = getSquareNumber(
+    "Enter number of squares per side for new grid. The number must be between 1 and 100."
+  );
+  deleteGrid();
+  generateGrid(squareNumber);
+});
 
-  for (let i = 0; i < 16; i++) {
-    let square = document.createElement("div");
-    square.classList.add("square");
-    square.addEventListener("mouseenter", (e) => {
-      e.target.style.backgroundColor = "black";
-    });
+function generateGrid(squareNumber, pageHeightPercentage = 80) {
+  let container = document.getElementById("container");
+  let squareHeight = pageHeightPercentage / squareNumber;
 
-    line.appendChild(square);
+  for (let i = 0; i < squareNumber; i++) {
+    let line = document.createElement("div");
+    line.classList.add("line");
+
+    for (let i = 0; i < squareNumber; i++) {
+      let square = document.createElement("div");
+      square.classList.add("square");
+      square.addEventListener("mouseenter", changeColor);
+      square.style.height = `${squareHeight}vh`;
+      square.style.width = `${squareHeight}vh`;
+
+      line.appendChild(square);
+    }
+    container.appendChild(line);
   }
-  container.appendChild(line);
+}
+
+function deleteGrid() {
+  let container = document.getElementById("container");
+  container.replaceChildren();
+}
+
+function changeColor(event) {
+  event.target.style.backgroundColor = "black";
+}
+
+function getSquareNumber(prompt) {
+  let gridNumber = window.prompt(prompt);
+  if (Number.isNaN(gridNumber)) {
+    gridNumber = getSquareNumber("Please enter a valid number.");
+  } else if (gridNumber < 1 || gridNumber > 100) {
+    gridNumber = getSquareNumber("Please enter a value between 1 and 100.");
+  }
+  return gridNumber;
 }
