@@ -36,7 +36,11 @@ function deleteGrid() {
 }
 
 function changeColor(event) {
-  event.target.style.backgroundColor = "black";
+  event.target.style.backgroundColor = `rgb(${randomizeColorValue()}, ${randomizeColorValue()}, ${randomizeColorValue()})`;
+}
+
+function randomizeColorValue() {
+  return Math.floor(Math.random() * 256);
 }
 
 function getSquareNumber(prompt) {
