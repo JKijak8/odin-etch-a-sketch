@@ -5,6 +5,7 @@ gridButton.addEventListener("click", (e) => {
   let squareNumber = getSquareNumber(
     "Enter number of squares per side for new grid. The number must be between 1 and 100."
   );
+
   deleteGrid();
   generateGrid(squareNumber);
 });
@@ -36,7 +37,17 @@ function deleteGrid() {
 }
 
 function changeColor(event) {
+  changeOpacity(event.target);
   event.target.style.backgroundColor = `rgb(${randomizeColorValue()}, ${randomizeColorValue()}, ${randomizeColorValue()})`;
+}
+
+function changeOpacity(target) {
+  let currentOpacity = Number.parseFloat(target.style.opacity);
+  if (Number.isNaN(currentOpacity)) {
+    target.style.opacity = "1.0";
+  } else if (currentOpacity > 0) {
+    target.style.opacity = "" + (currentOpacity - 0.1);
+  }
 }
 
 function randomizeColorValue() {
